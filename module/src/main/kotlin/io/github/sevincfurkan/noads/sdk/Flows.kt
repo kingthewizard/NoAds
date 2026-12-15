@@ -64,3 +64,47 @@ internal object LevelPlayFlows {
         then(listener, "onAdClosed", adInfo)
     }
 }
+
+internal object MintegralFlows {
+    /** [ids] is the MBridgeIds from the load callback; [info] is a RewardInfo with isCompleteView = true. */
+    fun rewarded(listener: Any, ids: Any, info: Any): List<Step> = steps {
+        then(listener, "onAdShow", ids)
+        then(listener, "onVideoComplete", ids)
+        then(listener, "onAdClose", ids, info)
+    }
+
+    fun interstitial(listener: Any, ids: Any, info: Any): List<Step> = steps {
+        then(listener, "onAdShow", ids)
+        then(listener, "onAdClose", ids, info)
+    }
+}
+
+internal object PangleFlows {
+    /** [item] is a PAGRewardItem. */
+    fun rewarded(listener: Any, item: Any): List<Step> = steps {
+        then(listener, "onAdShowed")
+        then(listener, "onUserEarnedReward", item)
+        then(listener, "onAdDismissed")
+    }
+
+    fun interstitial(listener: Any): List<Step> = steps {
+        then(listener, "onAdShowed")
+        then(listener, "onAdDismissed")
+    }
+}
+
+internal object TaurusXFlows {
+    /** [item] is a TaurusXRewardedAds.RewardItem. The video callbacks are optional for listeners written against older SDKs. */
+    fun rewarded(listener: Any, item: Any): List<Step> = steps {
+        then(listener, "onAdShown")
+        thenIfPresent(listener, "onVideoStart")
+        thenIfPresent(listener, "onVideoCompleted")
+        then(listener, "onRewarded", item)
+        then(listener, "onAdClosed")
+    }
+
+    fun interstitial(listener: Any): List<Step> = steps {
+        then(listener, "onAdShown")
+        then(listener, "onAdClosed")
+    }
+}
