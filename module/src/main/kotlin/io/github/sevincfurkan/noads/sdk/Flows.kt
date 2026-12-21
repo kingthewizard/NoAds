@@ -108,3 +108,30 @@ internal object TaurusXFlows {
         then(listener, "onAdClosed")
     }
 }
+
+internal object TopOnFlows {
+    /** [info] is the TUAdInfo / ATAdInfo of the ad that was ready, from `checkAdStatus()`. */
+    fun rewarded(listener: Any, info: Any): List<Step> = steps {
+        then(listener, "onRewardedVideoAdPlayStart", info)
+        then(listener, "onRewardedVideoAdPlayEnd", info)
+        then(listener, "onReward", info)
+        then(listener, "onRewardedVideoAdClosed", info)
+    }
+}
+
+internal object MetaFlows {
+    // No "ad shown" callback exists for rewarded video other than onLoggingImpression, which is an impression
+    // and so is never called.
+    fun rewarded(listener: Any): List<Step> = steps {
+        then(listener, "onRewardedVideoCompleted")
+        then(listener, "onRewardedVideoClosed")
+        thenIfPresent(listener, "onRewardedVideoActivityDestroyed")
+    }
+
+    /** [ad] is the InterstitialAd, which the SDK passes to its own callbacks. */
+    fun interstitial(listener: Any, ad: Any): List<Step> = steps {
+        then(listener, "onInterstitialDisplayed", ad)
+        then(listener, "onInterstitialDismissed", ad)
+        thenIfPresent(listener, "onInterstitialActivityDestroyed")
+    }
+}

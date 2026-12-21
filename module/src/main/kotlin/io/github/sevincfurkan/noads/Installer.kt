@@ -6,9 +6,11 @@ import io.github.sevincfurkan.noads.core.Settings
 import io.github.sevincfurkan.noads.sdk.AdMob
 import io.github.sevincfurkan.noads.sdk.AppLovinMax
 import io.github.sevincfurkan.noads.sdk.LevelPlay
+import io.github.sevincfurkan.noads.sdk.MetaAds
 import io.github.sevincfurkan.noads.sdk.Mintegral
 import io.github.sevincfurkan.noads.sdk.Pangle
 import io.github.sevincfurkan.noads.sdk.TaurusX
+import io.github.sevincfurkan.noads.sdk.TopOn
 import io.github.sevincfurkan.noads.sdk.UnityAds
 import java.util.Collections
 import java.util.WeakHashMap
@@ -41,6 +43,8 @@ internal class Installer(private val packageName: String, private val settings: 
     }
 
     private companion object {
-        val SDKS: List<AdHook> = listOf(AppLovinMax, LevelPlay, AdMob, UnityAds, Mintegral, Pangle, TaurusX)
+        val SDKS: List<AdHook> = listOf(
+            AppLovinMax, LevelPlay, AdMob, UnityAds, TopOn, MetaAds, Mintegral, Pangle, TaurusX,
+        )
     }
 }

@@ -12,6 +12,7 @@ private val MEDIATION_PACKAGES = listOf(
     "admost.sdk.", // AdMost
     "com.appodeal.",
     "com.anythink.", // TopOn
+    "com.thinkup.", // TopOn / Taku, newer package name
     "com.tradplus.",
     "com.yandex.mobile.ads.",
     "com.fyber.",

@@ -110,4 +110,28 @@ class FlowsTest {
 
         assertEquals(listOf("onAdOpened(info)", "onAdShowSucceeded(info)", "onAdClosed(info)"), log)
     }
+
+    @Test
+    fun `TopOn rewarded starts, ends, rewards, then closes`() {
+        TopOnFlows.rewarded(Recorder(log), info = "info").run()
+
+        assertEquals(
+            listOf("onRewardedVideoAdPlayStart(info)", "onRewardedVideoAdPlayEnd(info)", "onReward(info)", "onRewardedVideoAdClosed(info)"),
+            log,
+        )
+    }
+
+    @Test
+    fun `Meta rewarded completes then closes, without logging an impression`() {
+        MetaFlows.rewarded(Recorder(log)).run()
+
+        assertEquals(listOf("onRewardedVideoCompleted", "onRewardedVideoClosed"), log)
+    }
+
+    @Test
+    fun `Meta interstitial displays then dismisses`() {
+        MetaFlows.interstitial(Recorder(log), ad = "ad").run()
+
+        assertEquals(listOf("onInterstitialDisplayed(ad)", "onInterstitialDismissed(ad)"), log)
+    }
 }

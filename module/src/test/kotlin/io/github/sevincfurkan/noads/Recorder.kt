@@ -30,6 +30,20 @@ open class Recorder(private val log: MutableList<String>) {
     fun onUnityAdsShowStart(placementId: String?) = record("onUnityAdsShowStart($placementId)")
     fun onUnityAdsShowComplete(placementId: String?, state: Any?) = record("onUnityAdsShowComplete($placementId, $state)")
 
+    // TopOn
+    fun onRewardedVideoAdPlayStart(info: Any?) = record("onRewardedVideoAdPlayStart($info)")
+    fun onRewardedVideoAdPlayEnd(info: Any?) = record("onRewardedVideoAdPlayEnd($info)")
+    fun onReward(info: Any?) = record("onReward($info)")
+    fun onRewardedVideoAdClosed(info: Any?) = record("onRewardedVideoAdClosed($info)")
+    fun onRewardedVideoAdPlayClicked(info: Any?) = record("onRewardedVideoAdPlayClicked")
+
+    // Meta Audience Network
+    fun onRewardedVideoCompleted() = record("onRewardedVideoCompleted")
+    fun onRewardedVideoClosed() = record("onRewardedVideoClosed")
+    fun onInterstitialDisplayed(ad: Any?) = record("onInterstitialDisplayed($ad)")
+    fun onInterstitialDismissed(ad: Any?) = record("onInterstitialDismissed($ad)")
+    fun onLoggingImpression(ad: Any?) = record("onLoggingImpression")
+
     // Callbacks that report impressions, clicks or money. NoAds must never call these.
     fun onAdImpression() = record("onAdImpression")
     fun onAdImpression(ad: Any?) = record("onAdImpression")
@@ -44,6 +58,7 @@ open class Recorder(private val log: MutableList<String>) {
     companion object {
         val FORBIDDEN = listOf(
             "onAdImpression", "onAdClicked", "onUnityAdsShowClick", "onPaidEvent", "onAdRevenuePaid", "onImpressionSuccess",
+            "onLoggingImpression", "onRewardedVideoAdPlayClicked",
         )
     }
 }
