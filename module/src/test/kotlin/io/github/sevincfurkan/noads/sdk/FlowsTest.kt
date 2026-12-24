@@ -134,4 +134,25 @@ class FlowsTest {
 
         assertEquals(listOf("onInterstitialDisplayed(ad)", "onInterstitialDismissed(ad)"), log)
     }
+
+    @Test
+    fun `AGT rewarded plays, ends, rewards, then closes`() {
+        AgtFlows.rewarded(Recorder(log)).run()
+
+        assertEquals(listOf("onAdPlayStart", "onAdPlayEnd", "onAdReward", "onAdClose"), log)
+    }
+
+    @Test
+    fun `AGT interstitial shows then closes`() {
+        AgtFlows.interstitial(Recorder(log)).run()
+
+        assertEquals(listOf("onAdShow", "onAdClose"), log)
+    }
+
+    @Test
+    fun `AGT splash shows then closes with the extra info`() {
+        AgtFlows.splash(Recorder(log), extraInfo = "normal").run()
+
+        assertEquals(listOf("onAdShow", "onAdClose(normal)"), log)
+    }
 }

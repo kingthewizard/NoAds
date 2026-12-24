@@ -135,3 +135,24 @@ internal object MetaFlows {
         thenIfPresent(listener, "onInterstitialActivityDestroyed")
     }
 }
+
+internal object AgtFlows {
+    // Like TopOn, the reward comes after the video ends. onAdClick and onDeeplinkCallback are never called.
+    fun rewarded(listener: Any): List<Step> = steps {
+        then(listener, "onAdPlayStart")
+        then(listener, "onAdPlayEnd")
+        then(listener, "onAdReward")
+        then(listener, "onAdClose")
+    }
+
+    fun interstitial(listener: Any): List<Step> = steps {
+        then(listener, "onAdShow")
+        then(listener, "onAdClose")
+    }
+
+    /** [extraInfo] is an AGTSplashAdExtraInfo saying the splash ended normally; the app waits for it to continue. */
+    fun splash(listener: Any, extraInfo: Any): List<Step> = steps {
+        then(listener, "onAdShow")
+        then(listener, "onAdClose", extraInfo)
+    }
+}

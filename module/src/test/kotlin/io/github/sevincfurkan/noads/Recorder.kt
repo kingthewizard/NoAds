@@ -37,6 +37,16 @@ open class Recorder(private val log: MutableList<String>) {
     fun onRewardedVideoAdClosed(info: Any?) = record("onRewardedVideoAdClosed($info)")
     fun onRewardedVideoAdPlayClicked(info: Any?) = record("onRewardedVideoAdPlayClicked")
 
+    // AGT OVSDK
+    fun onAdPlayStart() = record("onAdPlayStart")
+    fun onAdPlayEnd() = record("onAdPlayEnd")
+    fun onAdReward() = record("onAdReward")
+    fun onAdClose() = record("onAdClose")
+    fun onAdShow() = record("onAdShow")
+    fun onAdClose(extra: Any?) = record("onAdClose($extra)")
+    fun onAdClick() = record("onAdClicked")
+    fun onDeeplinkCallback(opened: Boolean) = record("onAdClicked")
+
     // Meta Audience Network
     fun onRewardedVideoCompleted() = record("onRewardedVideoCompleted")
     fun onRewardedVideoClosed() = record("onRewardedVideoClosed")

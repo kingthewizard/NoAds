@@ -37,6 +37,7 @@ NoAds can deliver is listed in a single file, [`Flows.kt`](module/src/main/kotli
 | Unity LevelPlay (ironSource): ad unit API and the older static `IronSource` API | ✓ | ✓ | n/a | ✓ |
 | TopOn / Taku | ✓ | – | – | – |
 | Meta Audience Network | ✓ | ✓ | n/a | ✓ |
+| Aggregatortech OVSDK (`agt-ovsdk`) | ✓ | ✓ | ✓ (splash) | ✓ |
 
 **Tested so far:** AdMob, all four formats, end to end on Android 15 (emulator with Magisk 31.1 and
 Vector 2.2) using the sample app. Rewards arrive 10–25 ms after `show()` instead of after a 9-second

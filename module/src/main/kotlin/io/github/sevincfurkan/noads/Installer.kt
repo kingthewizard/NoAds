@@ -4,6 +4,7 @@ import io.github.sevincfurkan.noads.core.AdHook
 import io.github.sevincfurkan.noads.core.Log
 import io.github.sevincfurkan.noads.core.Settings
 import io.github.sevincfurkan.noads.sdk.AdMob
+import io.github.sevincfurkan.noads.sdk.AgtOvSdk
 import io.github.sevincfurkan.noads.sdk.AppLovinMax
 import io.github.sevincfurkan.noads.sdk.LevelPlay
 import io.github.sevincfurkan.noads.sdk.MetaAds
@@ -44,7 +45,7 @@ internal class Installer(private val packageName: String, private val settings: 
 
     private companion object {
         val SDKS: List<AdHook> = listOf(
-            AppLovinMax, LevelPlay, AdMob, UnityAds, TopOn, MetaAds, Mintegral, Pangle, TaurusX,
+            AppLovinMax, LevelPlay, AdMob, UnityAds, TopOn, AgtOvSdk, MetaAds, Mintegral, Pangle, TaurusX,
         )
     }
 }

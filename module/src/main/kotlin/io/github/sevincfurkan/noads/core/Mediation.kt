@@ -13,6 +13,7 @@ private val MEDIATION_PACKAGES = listOf(
     "com.appodeal.",
     "com.anythink.", // TopOn
     "com.thinkup.", // TopOn / Taku, newer package name
+    "com.aggregatortech.", // AGT OVSDK, a TopOn-family aggregator
     "com.tradplus.",
     "com.yandex.mobile.ads.",
     "com.fyber.",
